@@ -19,7 +19,7 @@ class MyApp extends StatelessWidget {
         scaffoldBackgroundColor: AppColors.neutral0,
         fontFamily: 'SF Pro Text',
       ),
-      home: Placeholder(),
+      home: const HomeScreen(),
     );
   }
 }
