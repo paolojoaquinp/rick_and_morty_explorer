@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:rick_and_morty_explorer/app_colors.dart';
+import 'package:rick_and_morty_explorer/src/core/design/tokens/palette.dart';
 import 'package:rick_and_morty_explorer/models/profile_model.dart';
 import 'package:rick_and_morty_explorer/src/core/context_extension.dart';
 
@@ -20,7 +20,7 @@ class CardCharacterWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primary.withValues(alpha: 0.3),
+            color: Palette.primary.withValues(alpha: 0.3),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -65,7 +65,7 @@ class CardCharacterWidget extends StatelessWidget {
             // Gradient Overlay
             Container(
               decoration: BoxDecoration(
-                gradient: AppColors.cardOverlayGradient,
+                gradient: Palette.cardOverlayGradient,
               ),
             ),
             // Top Left - Options Button
@@ -76,12 +76,12 @@ class CardCharacterWidget extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: AppColors.white.withValues(alpha: 0.9),
+                  color: Palette.white.withValues(alpha: 0.9),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   Icons.more_horiz,
-                  color: AppColors.primary,
+                  color: Palette.primary,
                   size: 24,
                 ),
               ),
@@ -94,12 +94,12 @@ class CardCharacterWidget extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: AppColors.primary,
+                  color: Palette.primary,
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   Icons.send_rounded,
-                  color: AppColors.white,
+                  color: Palette.white,
                   size: 20,
                 ),
               ),
@@ -121,7 +121,7 @@ class CardCharacterWidget extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 32,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.white,
+                            color: Palette.white,
                           ),
                           maxLines: 2,
                         ),
@@ -131,7 +131,7 @@ class CardCharacterWidget extends StatelessWidget {
                         width: 36,
                         height: 36,
                         decoration: BoxDecoration(
-                          color: AppColors.primary,
+                          color: Palette.primary,
                           shape: BoxShape.circle,
                         ),
                         child: Center(
@@ -140,7 +140,7 @@ class CardCharacterWidget extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
-                              color: AppColors.white,
+                              color: Palette.white,
                             ),
                           ),
                         ),
@@ -151,14 +151,14 @@ class CardCharacterWidget extends StatelessWidget {
                   // Location
                   Row(
                     children: [
-                      Icon(Icons.location_on, size: 16, color: AppColors.white),
+                      Icon(Icons.location_on, size: 16, color: Palette.white),
                       const SizedBox(width: 4),
                       Expanded(
                         child: Text(
                           '${profile.location} • ${profile.distance}',
                           style: TextStyle(
                             fontSize: 14,
-                            color: AppColors.white.withValues(alpha: 0.9),
+                            color: Palette.white.withValues(alpha: 0.9),
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -202,7 +202,7 @@ class CardCharacterWidget extends StatelessWidget {
       margin: const EdgeInsets.only(right: 8),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: Palette.white,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
@@ -210,7 +210,7 @@ class CardCharacterWidget extends StatelessWidget {
         style: TextStyle(
           fontSize: 13,
           fontWeight: FontWeight.w500,
-          color: AppColors.primary,
+          color: Palette.primary,
         ),
       ),
     );
@@ -222,8 +222,8 @@ class CardCharacterWidget extends StatelessWidget {
       height: 8,
       decoration: BoxDecoration(
         color: isActive
-            ? AppColors.white
-            : AppColors.white.withValues(alpha: 0.5),
+            ? Palette.white
+            : Palette.white.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(4),
       ),
     );

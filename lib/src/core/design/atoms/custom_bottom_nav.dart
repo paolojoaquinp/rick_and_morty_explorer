@@ -1,6 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:rick_and_morty_explorer/app_colors.dart';
+import 'package:rick_and_morty_explorer/src/core/design/tokens/palette.dart';
 
 /// A custom floating bottom navigation bar with glassmorphism effect.
 /// 
@@ -46,7 +46,7 @@ class CustomBottomNav extends StatelessWidget {
                           width: constraints.maxWidth / 2,
                           height: 54,
                           decoration: BoxDecoration(
-                            color: AppColors.primary.withValues(alpha: 0.3),
+                            color: Palette.primary.withValues(alpha: 0.3),
                             borderRadius: BorderRadius.circular(70),
                           ),
                         ),
@@ -88,10 +88,10 @@ class CustomBottomNav extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
         child: Container(
           decoration: BoxDecoration(
-            color: AppColors.surface.withValues(alpha: 0.8),
+            color: Palette.surface.withValues(alpha: 0.8),
             borderRadius: BorderRadius.circular(70),
             border: Border.all(
-              color: AppColors.primary.withValues(alpha: 0.2),
+              color: Palette.primary.withValues(alpha: 0.2),
               width: 1,
             ),
           ),
@@ -132,8 +132,8 @@ class CustomBottomNav extends StatelessWidget {
             Icon(
               icon,
               color: isActive
-                  ? AppColors.accent
-                  : AppColors.textSecondary,
+                  ? Palette.accent
+                  : Palette.textSecondary,
               size: 24,
             ),
             const SizedBox(height: 2),
@@ -141,8 +141,8 @@ class CustomBottomNav extends StatelessWidget {
               label,
               style: TextStyle(
                 color: isActive 
-                    ? AppColors.textPrimary 
-                    : AppColors.textSecondary,
+                    ? Palette.textPrimary 
+                    : Palette.textSecondary,
                 fontSize: 10,
                 fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
               ),

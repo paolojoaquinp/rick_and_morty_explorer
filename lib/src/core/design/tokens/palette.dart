@@ -1,10 +1,12 @@
-import 'package:flutter/material.dart';
+///
+/// The `Palette` class defines a set of color constants for Rick and Morty Explorer.
+///
 
-/// Design System for Rick and Morty Explorer
-/// Based on Figma design tokens
-class AppColors {
-  AppColors._();
+// ignore_for_file: dangling_library_doc_comments
 
+import 'package:flutter/material.dart' show Color, LinearGradient, Alignment, Colors;
+
+abstract class Palette {
   // ============================================================================
   // PRIMARY BRAND COLORS
   // ============================================================================
@@ -96,6 +98,14 @@ class AppColors {
   static const Color grey900 = Color(0xFF212121);
 
   // ============================================================================
+  // BORDER / DIVIDER COLORS
+  // ============================================================================
+  
+  static const Color border = Color(0xFF2A2B30);
+  static const Color borderLight = Color(0xFF3A3B40);
+  static const Color divider = Color(0xFF2A2B30);
+
+  // ============================================================================
   // GRADIENTS
   // ============================================================================
   
@@ -139,167 +149,4 @@ class AppColors {
         ],
         stops: const [0.4, 1.0],
       );
-
-  // ============================================================================
-  // BORDER / DIVIDER COLORS
-  // ============================================================================
-  
-  static const Color border = Color(0xFF2A2B30);
-  static const Color borderLight = Color(0xFF3A3B40);
-  static const Color divider = Color(0xFF2A2B30);
-}
-
-/// Text Styles based on Figma design
-class AppTextStyles {
-  AppTextStyles._();
-
-  // Font families from Figma
-  static const String fontFamilyDisplay = 'Raleway';
-  static const String fontFamilyBody = 'Rubik';
-
-  // Display styles (for headings and hero text)
-  static const TextStyle displayLarge = TextStyle(
-    fontFamily: fontFamilyDisplay,
-    fontWeight: FontWeight.w900,
-    fontSize: 64,
-    height: 1.4,
-    color: AppColors.textPrimary,
-  );
-
-  static const TextStyle displayMedium = TextStyle(
-    fontFamily: fontFamilyDisplay,
-    fontWeight: FontWeight.w900,
-    fontSize: 48,
-    height: 1.4,
-    color: AppColors.textPrimary,
-  );
-
-  static const TextStyle displaySmall = TextStyle(
-    fontFamily: fontFamilyDisplay,
-    fontWeight: FontWeight.w900,
-    fontSize: 32,
-    height: 1.4,
-    color: AppColors.textPrimary,
-  );
-
-  // Heading styles
-  static const TextStyle headlineLarge = TextStyle(
-    fontFamily: fontFamilyBody,
-    fontWeight: FontWeight.w700,
-    fontSize: 32,
-    height: 1.4,
-    color: AppColors.textPrimary,
-  );
-
-  static const TextStyle headlineMedium = TextStyle(
-    fontFamily: fontFamilyBody,
-    fontWeight: FontWeight.w700,
-    fontSize: 24,
-    height: 1.4,
-    color: AppColors.textPrimary,
-  );
-
-  static const TextStyle headlineSmall = TextStyle(
-    fontFamily: fontFamilyBody,
-    fontWeight: FontWeight.w600,
-    fontSize: 20,
-    height: 1.4,
-    color: AppColors.textPrimary,
-  );
-
-  // Body styles
-  static const TextStyle bodyLarge = TextStyle(
-    fontFamily: fontFamilyBody,
-    fontWeight: FontWeight.w400,
-    fontSize: 16,
-    height: 1.5,
-    color: AppColors.textPrimary,
-  );
-
-  static const TextStyle bodyMedium = TextStyle(
-    fontFamily: fontFamilyBody,
-    fontWeight: FontWeight.w400,
-    fontSize: 14,
-    height: 1.5,
-    color: AppColors.textSecondary,
-  );
-
-  static const TextStyle bodySmall = TextStyle(
-    fontFamily: fontFamilyBody,
-    fontWeight: FontWeight.w400,
-    fontSize: 12,
-    height: 1.5,
-    color: AppColors.textTertiary,
-  );
-
-  // Button styles
-  static const TextStyle button = TextStyle(
-    fontFamily: fontFamilyDisplay,
-    fontWeight: FontWeight.w900,
-    fontSize: 16,
-    height: 1.4,
-    color: AppColors.textOnPrimary,
-    letterSpacing: 0.5,
-  );
-
-  static const TextStyle buttonLarge = TextStyle(
-    fontFamily: fontFamilyDisplay,
-    fontWeight: FontWeight.w900,
-    fontSize: 20,
-    height: 1.4,
-    color: AppColors.textOnPrimary,
-    letterSpacing: 0.5,
-  );
-
-  // Label styles
-  static const TextStyle labelLarge = TextStyle(
-    fontFamily: fontFamilyBody,
-    fontWeight: FontWeight.w600,
-    fontSize: 14,
-    height: 1.4,
-    color: AppColors.textPrimary,
-  );
-
-  static const TextStyle labelMedium = TextStyle(
-    fontFamily: fontFamilyBody,
-    fontWeight: FontWeight.w500,
-    fontSize: 12,
-    height: 1.4,
-    color: AppColors.textSecondary,
-  );
-
-  static const TextStyle labelSmall = TextStyle(
-    fontFamily: fontFamilyBody,
-    fontWeight: FontWeight.w500,
-    fontSize: 10,
-    height: 1.4,
-    color: AppColors.textTertiary,
-  );
-}
-
-/// Spacing constants for consistent layout
-class AppSpacing {
-  AppSpacing._();
-
-  static const double xxs = 4;
-  static const double xs = 8;
-  static const double sm = 12;
-  static const double md = 16;
-  static const double lg = 24;
-  static const double xl = 32;
-  static const double xxl = 48;
-  static const double xxxl = 64;
-}
-
-/// Border radius constants
-class AppRadius {
-  AppRadius._();
-
-  static const double xs = 4;
-  static const double sm = 8;
-  static const double md = 12;
-  static const double lg = 16;
-  static const double xl = 20;
-  static const double xxl = 30;
-  static const double full = 999;
 }

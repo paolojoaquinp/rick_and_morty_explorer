@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:rick_and_morty_explorer/app_colors.dart';
+import 'package:rick_and_morty_explorer/src/core/design/tokens/tokens.dart';
 
 /// Placeholder screen for character search functionality.
 /// 
@@ -11,7 +11,7 @@ class SearchScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Palette.background,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -21,31 +21,31 @@ class SearchScreen extends StatelessWidget {
               // Search Header
               Text(
                 'Search Characters',
-                style: AppTextStyles.headlineMedium,
+                style: AppTextStyle.headlineMedium,
               ),
               const SizedBox(height: 24),
               // Search Input (placeholder)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 decoration: BoxDecoration(
-                  color: AppColors.surface,
+                  color: Palette.surface,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: AppColors.border,
+                    color: Palette.border,
                     width: 1,
                   ),
                 ),
                 child: TextField(
-                  style: AppTextStyles.bodyLarge,
+                  style: AppTextStyle.bodyLarge,
                   decoration: InputDecoration(
                     hintText: 'Search by name...',
-                    hintStyle: AppTextStyles.bodyLarge.copyWith(
-                      color: AppColors.textTertiary,
+                    hintStyle: AppTextStyle.bodyLarge.copyWith(
+                      color: Palette.textTertiary,
                     ),
                     border: InputBorder.none,
                     icon: Icon(
                       Icons.search_rounded,
-                      color: AppColors.textSecondary,
+                      color: Palette.textSecondary,
                     ),
                   ),
                 ),
@@ -60,19 +60,19 @@ class SearchScreen extends StatelessWidget {
                       Icon(
                         Icons.search_rounded,
                         size: 80,
-                        color: AppColors.textTertiary,
+                        color: Palette.textTertiary,
                       ),
                       const SizedBox(height: 16),
                       Text(
                         'Search for characters',
-                        style: AppTextStyles.bodyLarge.copyWith(
-                          color: AppColors.textSecondary,
+                        style: AppTextStyle.bodyLarge.copyWith(
+                          color: Palette.textSecondary,
                         ),
                       ),
                       const SizedBox(height: 8),
                       Text(
                         'Find your favorite Rick and Morty characters',
-                        style: AppTextStyles.bodySmall,
+                        style: AppTextStyle.bodySmall,
                         textAlign: TextAlign.center,
                       ),
                     ],

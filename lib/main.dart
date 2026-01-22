@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'src/features/shared/app_shell/app_shell.dart';
-import 'app_colors.dart';
+import 'src/core/design/tokens/tokens.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,11 +16,11 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
-          seedColor: AppColors.primary,
+          seedColor: Palette.primary,
           brightness: Brightness.light,
         ),
-        scaffoldBackgroundColor: AppColors.background,
-        fontFamily: AppTextStyles.fontFamilyBody,
+        scaffoldBackgroundColor: Palette.background,
+        fontFamily: AppTextStyle.fontFamilyBody,
       ),
       home: const AppShell(),
     );

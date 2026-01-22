@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:rick_and_morty_explorer/app_colors.dart';
+import 'package:rick_and_morty_explorer/src/core/design/tokens/palette.dart';
 
 class CustomAppBar extends StatelessWidget {
   const CustomAppBar({super.key});
@@ -14,7 +14,7 @@ class CustomAppBar extends StatelessWidget {
           height: 48,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            border: Border.all(color: AppColors.primary, width: 2),
+            border: Border.all(color: Palette.primary, width: 2),
           ),
           child: ClipOval(
             child: Image.asset(
@@ -36,7 +36,7 @@ class CustomAppBar extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary,
+                      color: Palette.textPrimary,
                       letterSpacing: -0.32,
                     ),
                   ),
@@ -44,7 +44,7 @@ class CustomAppBar extends StatelessWidget {
                   Icon(
                     Icons.verified,
                     size: 18,
-                    color: AppColors.primary,
+                    color: Palette.primary,
                   ),
                 ],
               ),
@@ -54,14 +54,14 @@ class CustomAppBar extends StatelessWidget {
                   Icon(
                     Icons.location_on,
                     size: 14,
-                    color: AppColors.primary,
+                    color: Palette.primary,
                   ),
                   const SizedBox(width: 4),
                   Text(
                     'Florence, Italy',
                     style: TextStyle(
                       fontSize: 13,
-                      color: AppColors.textSecondary,
+                      color: Palette.textSecondary,
                     ),
                   ),
                 ],
@@ -74,12 +74,12 @@ class CustomAppBar extends StatelessWidget {
           width: 44,
           height: 44,
           decoration: BoxDecoration(
-            color: AppColors.purple50,
+            color: Palette.purple50,
             shape: BoxShape.circle,
           ),
           child: Icon(
             Icons.notifications_rounded,
-            color: AppColors.primary,
+            color: Palette.primary,
             size: 24,
           ),
         ),
