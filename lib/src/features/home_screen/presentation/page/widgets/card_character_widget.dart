@@ -1,3 +1,6 @@
+import 'dart:ui';
+
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:rick_and_morty_explorer/app_colors.dart';
 import 'package:rick_and_morty_explorer/models/profile_model.dart';
@@ -29,10 +32,36 @@ class CardCharacterWidget extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             // Profile Image
-            Image.network(
-              profile.imageUrl,
-              fit: BoxFit.cover,
+            CachedNetworkImage(
+              imageUrl: profile.imageUrl,
+              fit: BoxFit.fitHeight,
+              placeholder: (context, url) => Stack(
+                fit: StackFit.expand,
+                children: [
+                  Container(
+                    color: Color(0xff1A1A1A),
+                    child: SizedBox(
+                      width: context.width,
+                      child: Image.asset(
+                        'assets/images/rick-and-morty-logo.png',
+                        fit: BoxFit.fitWidth,
+                      ),
+                    ),
+                  ),
+                  BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+                    child: Container(
+                      color: Colors.white.withOpacity(.1),
+                    ),
+                  ),
+                ],
+              ),
+              errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
+            // Image.network(
+            //   profile.imageUrl,
+            //   fit: BoxFit.cover,
+            // ),
             // Gradient Overlay
             Container(
               decoration: BoxDecoration(
@@ -122,11 +151,7 @@ class CardCharacterWidget extends StatelessWidget {
                   // Location
                   Row(
                     children: [
-                      Icon(
-                        Icons.location_on,
-                        size: 16,
-                        color: AppColors.white,
-                      ),
+                      Icon(Icons.location_on, size: 16, color: AppColors.white),
                       const SizedBox(width: 4),
                       Expanded(
                         child: Text(
@@ -146,7 +171,9 @@ class CardCharacterWidget extends StatelessWidget {
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: Row(
-                      children: profile.tags.map((tag) => _buildTag(tag)).toList(),
+                      children: profile.tags
+                          .map((tag) => _buildTag(tag))
+                          .toList(),
                     ),
                   ),
                   const SizedBox(height: 16),
