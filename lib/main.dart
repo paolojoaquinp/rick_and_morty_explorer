@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'src/features/home_screen/presentation/page/home_screen.dart';
+import 'src/features/shared/app_shell/app_shell.dart';
 import 'app_colors.dart';
 
 void main() {
@@ -17,12 +17,14 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: AppColors.primary,
-          brightness: Brightness.dark,
+          brightness: Brightness.light,
         ),
         scaffoldBackgroundColor: AppColors.background,
         fontFamily: AppTextStyles.fontFamilyBody,
       ),
-      home: const HomeScreen(),
+      home: const AppShell(),
     );
   }
 }
+
+

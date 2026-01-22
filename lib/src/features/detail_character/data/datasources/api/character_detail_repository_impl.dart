@@ -1,11 +1,12 @@
 import 'package:dio/dio.dart';
 import 'package:oxidized/oxidized.dart';
+import 'package:rick_and_morty_explorer/src/core/utils/constants.dart';
 import 'package:rick_and_morty_explorer/src/features/shared/data/models/character_model.dart';
 import 'package:rick_and_morty_explorer/src/features/detail_character/domain/repositories/character_detail_repository.dart';
 
 class CharacterDetailRepositoryImpl implements CharacterDetailRepository {
   final Dio _dio = Dio(BaseOptions(
-    baseUrl: 'https://rickandmortyapi.com/api',
+    baseUrl: kBaseUrl,
   ));
 
   @override
