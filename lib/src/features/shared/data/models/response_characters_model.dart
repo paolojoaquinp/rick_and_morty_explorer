@@ -1,5 +1,5 @@
-import 'package:rick_and_morty_explorer/src/features/home_screen/data/models/character_model.dart';
-import 'package:rick_and_morty_explorer/src/features/home_screen/data/models/info_model.dart';
+import 'package:rick_and_morty_explorer/src/features/shared/data/models/character_model.dart';
+import 'package:rick_and_morty_explorer/src/features/shared/data/models/info_model.dart';
 
 class ResponseCharactersModel {
   final InfoModel info;

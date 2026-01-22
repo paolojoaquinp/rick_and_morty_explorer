@@ -1,5 +1,5 @@
-import 'package:rick_and_morty_explorer/src/features/home_screen/data/models/location_model.dart';
-import 'package:rick_and_morty_explorer/src/features/home_screen/domain/entities/character_entity.dart';
+import 'package:rick_and_morty_explorer/src/features/shared/data/models/location_model.dart';
+import 'package:rick_and_morty_explorer/src/features/shared/domain/entities/character_entity.dart';
 
 class CharacterModel extends CharacterEntity {
   const CharacterModel({

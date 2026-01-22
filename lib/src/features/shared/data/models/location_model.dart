@@ -1,4 +1,4 @@
-import 'package:rick_and_morty_explorer/src/features/home_screen/domain/entities/location_entity.dart';
+import 'package:rick_and_morty_explorer/src/features/shared/domain/entities/location_entity.dart';
 
 class LocationModel extends LocationEntity {
   const LocationModel({

@@ -27,7 +27,7 @@ class CardCharacterWidget extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             // Profile Image
-            Image.asset(
+            Image.network(
               profile.imageUrl,
               fit: BoxFit.cover,
             ),
@@ -84,12 +84,15 @@ class CardCharacterWidget extends StatelessWidget {
                   // Name and Age
                   Row(
                     children: [
-                      Text(
-                        profile.name,
-                        style: TextStyle(
-                          fontSize: 32,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.white,
+                      Expanded(
+                        child: Text(
+                          profile.name,
+                          style: TextStyle(
+                            fontSize: 32,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.white,
+                          ),
+                          maxLines: 2,
                         ),
                       ),
                       const SizedBox(width: 10),
