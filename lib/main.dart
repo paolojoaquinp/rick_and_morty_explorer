@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'home_screen.dart';
+import 'src/features/home_screen/presentation/page/home_screen.dart';
 import 'app_colors.dart';
 
 void main() {
@@ -15,9 +15,12 @@ class MyApp extends StatelessWidget {
       title: 'Rick and Morty Explorer',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary400),
-        scaffoldBackgroundColor: AppColors.neutral0,
-        fontFamily: 'SF Pro Text',
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: AppColors.primary,
+          brightness: Brightness.dark,
+        ),
+        scaffoldBackgroundColor: AppColors.background,
+        fontFamily: AppTextStyles.fontFamilyBody,
       ),
       home: const HomeScreen(),
     );
