@@ -4,6 +4,7 @@ import 'package:appinio_swiper/appinio_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rick_and_morty_explorer/src/core/context_extension.dart';
+import 'package:rick_and_morty_explorer/src/core/design/atoms/custom_shimmer.dart';
 import 'package:rick_and_morty_explorer/src/features/home_screen/data/datasources/api/character_repository_impl.dart';
 import 'package:rick_and_morty_explorer/src/features/home_screen/presentation/bloc/characters_bloc.dart';
 import 'package:rick_and_morty_explorer/src/features/home_screen/presentation/page/widgets/card_character_widget.dart';
@@ -18,9 +19,9 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => CharactersBloc(
-        characterRepository: CharacterRepositoryImpl(),
-      )..add(const CharactersInitialEvent()),
+      create: (context) =>
+          CharactersBloc(characterRepository: CharacterRepositoryImpl())
+            ..add(const CharactersInitialEvent()),
       child: const _HomeScreenView(),
     );
   }
@@ -54,14 +55,40 @@ class _HomeScreenViewState extends State<_HomeScreenView> {
                   child: BlocBuilder<CharactersBloc, CharactersState>(
                     builder: (context, state) {
                       if (state is CharactersLoadingState) {
-                        return const Center(
-                          child: CircularProgressIndicator(
-                            color: AppColors.primary,
-                          ),
+                      return AppinioSwiper(
+                          cardCount: 5,
+                          backgroundCardScale: 1,
+                          backgroundCardOffset: const Offset(30, 0),
+                          isDisabled: true,
+                          cardBuilder: (BuildContext context, int index) {
+                            return Padding(
+                              padding: context.left(48),
+                              child: Align(
+                                alignment: Alignment.centerLeft,
+                                child: Transform.rotate(
+                                  angle: index.isEven
+                                      ? -math.pi / 30.0
+                                      : math.pi / 30.0,
+                                  child: AppShimmer(
+                                    child: Container(
+                                      width: context.width * .7,
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.secondary,
+                                        borderRadius: BorderRadius.circular(16),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
                         );
                       }
-                  
-                      if (state is CharactersErrorState) {
+
+                      if (state is CharactersErrorState) { 
                         return Center(
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -90,7 +117,7 @@ class _HomeScreenViewState extends State<_HomeScreenView> {
                           ),
                         );
                       }
-                  
+
                       if (state is CharactersEmptyDataState) {
                         return const Center(
                           child: Text(
@@ -99,10 +126,10 @@ class _HomeScreenViewState extends State<_HomeScreenView> {
                           ),
                         );
                       }
-                  
+
                       if (state is CharactersDataLoadedState) {
                         final characters = state.characters;
-                        
+
                         return SizedBox(
                           child: AppinioSwiper(
                             cardCount: characters.length,
@@ -112,13 +139,13 @@ class _HomeScreenViewState extends State<_HomeScreenView> {
                               // Load more characters when approaching the end
                               if (targetIndex == characters.length - 3) {
                                 context.read<CharactersBloc>().add(
-                                      const LoadMoreCharactersEvent(),
-                                    );
+                                  const LoadMoreCharactersEvent(),
+                                );
                               }
                             },
                             cardBuilder: (BuildContext context, int index) {
                               final character = characters[index];
-                              
+
                               // Create a ProfileModel from CharacterModel for compatibility
                               final profile = ProfileModel(
                                 id: character.id.toString(),
@@ -130,17 +157,21 @@ class _HomeScreenViewState extends State<_HomeScreenView> {
                                 tags: [
                                   '#${character.species}',
                                   '#${character.status}',
-                                  '#${character.gender}'
+                                  '#${character.gender}',
                                 ],
                               );
-                              
+
                               return Padding(
                                 padding: context.left(context.width * 0.08),
                                 child: Align(
                                   alignment: Alignment.centerLeft,
                                   child: Transform.rotate(
-                                    angle: index.isEven ? -math.pi / 30.0 : math.pi / 30.0,
-                                    child: CardCharacterWidget(profile: profile),
+                                    angle: index.isEven
+                                        ? -math.pi / 30.0
+                                        : math.pi / 30.0,
+                                    child: CardCharacterWidget(
+                                      profile: profile,
+                                    ),
                                     // child: Stack(
                                     //   children: [
                                     //     CardCharacterWidget(profile: profile),
@@ -166,7 +197,7 @@ class _HomeScreenViewState extends State<_HomeScreenView> {
                           ),
                         );
                       }
-                  
+
                       return const SizedBox.shrink();
                     },
                   ),
