@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:rick_and_morty_explorer/app_colors.dart';
 import 'package:rick_and_morty_explorer/models/profile_model.dart';
+import 'package:rick_and_morty_explorer/src/core/context_extension.dart';
 
 class CardCharacterWidget extends StatelessWidget {
   final ProfileModel profile;
@@ -10,7 +11,8 @@ class CardCharacterWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: double.infinity,
+      width: context.width * .7,
+      alignment: Alignment.center,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
@@ -126,11 +128,15 @@ class CardCharacterWidget extends StatelessWidget {
                         color: AppColors.white,
                       ),
                       const SizedBox(width: 4),
-                      Text(
-                        '${profile.location}  •  ${profile.distance}',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: AppColors.white.withValues(alpha: 0.9),
+                      Expanded(
+                        child: Text(
+                          '${profile.location} • ${profile.distance}',
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: AppColors.white.withValues(alpha: 0.9),
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                     ],
