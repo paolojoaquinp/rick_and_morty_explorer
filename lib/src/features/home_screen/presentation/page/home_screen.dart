@@ -45,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   scale: 0.85,
                   backCardOffset: const Offset(0, 60),
                   padding: const EdgeInsets.only(top: 20, bottom: 20),
-                  maxAngle: 0,
+                  maxAngle: 30,
                   onSwipe: _onSwipe,
                   onUndo: _onUndo,
                   cardBuilder: (context, index, percentThresholdX, percentThresholdY) {
