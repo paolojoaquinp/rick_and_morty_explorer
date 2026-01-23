@@ -19,24 +19,28 @@ class CharactersLoadingState extends CharactersState {
 class CharactersDataLoadedState extends CharactersState {
   final List<CharacterModel> characters;
   final bool isLoadingMore;
+  final String? currentGender;
 
   const CharactersDataLoadedState({
     required this.characters,
     required this.isLoadingMore,
+    this.currentGender,
   });
 
   CharactersDataLoadedState copyWith({
     List<CharacterModel>? characters,
     bool? isLoadingMore,
+    String? currentGender,
   }) {
     return CharactersDataLoadedState(
       characters: characters ?? this.characters,
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+      currentGender: currentGender ?? this.currentGender,
     );
   }
 
   @override
-  List<Object> get props => [characters, isLoadingMore];
+  List<Object?> get props => [characters, isLoadingMore, currentGender];
 }
 
 class CharactersEmptyDataState extends CharactersState {

@@ -54,4 +54,37 @@ class CharacterRepositoryImpl implements CharacterRepository {
       return Err('Unexpected error: $e');
     }
   }
+
+  @override
+  Future<Result<ResponseCharactersModel, String>> getFilteredCharacters({
+    required int page,
+    String? gender,
+  }) async {
+    try {
+      final queryParams = <String, dynamic>{
+        'page': page,
+      };
+
+      if (gender != null && gender.isNotEmpty) {
+        queryParams['gender'] = gender;
+      }
+
+      final response = await _dio.get(
+        '/character',
+        queryParameters: queryParams,
+      );
+
+      if (response.statusCode == 200) {
+        final data = ResponseCharactersModel.fromJson(
+            response.data as Map<String, dynamic>);
+        return Ok(data);
+      }
+
+      return Err('Failed to fetch characters: ${response.statusCode}');
+    } on DioException catch (e) {
+      return Err(e.message ?? 'An error occurred while fetching characters');
+    } catch (e) {
+      return Err('Unexpected error: $e');
+    }
+  }
 }

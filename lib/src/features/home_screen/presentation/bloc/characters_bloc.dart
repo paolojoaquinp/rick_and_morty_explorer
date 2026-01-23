@@ -13,11 +13,13 @@ class CharactersBloc extends Bloc<CharactersEvent, CharactersState> {
     on<CharactersInitialEvent>(_onCharactersInitialEvent);
     on<LoadMoreCharactersEvent>(_onLoadMoreCharactersEvent);
     on<CharactersLoadDataEvent>(_onCharactersLoadDataEvent);
+    on<CharactersFilterByGenderEvent>(_onCharactersFilterByGenderEvent);
   }
 
   final CharacterRepository characterRepository;
   int _currentPage = 1;
   bool _isLoadingMore = false;
+  String? _currentGender;
 
   Future<void> _onCharactersInitialEvent(
     CharactersInitialEvent event,
@@ -25,6 +27,7 @@ class CharactersBloc extends Bloc<CharactersEvent, CharactersState> {
   ) async {
     emit(const CharactersLoadingState());
     _currentPage = 1;
+    _currentGender = null;
     final results = await characterRepository.getPaginatedCharacters(
       page: _currentPage,
     );
@@ -35,6 +38,7 @@ class CharactersBloc extends Bloc<CharactersEvent, CharactersState> {
           emit(CharactersDataLoadedState(
             characters: data.results,
             isLoadingMore: false,
+            currentGender: _currentGender,
           ));
         } else {
           emit(const CharactersEmptyDataState());
@@ -57,8 +61,9 @@ class CharactersBloc extends Bloc<CharactersEvent, CharactersState> {
       emit(currentState.copyWith(isLoadingMore: true));
       
       _currentPage++;
-      final results = await characterRepository.getPaginatedCharacters(
+      final results = await characterRepository.getFilteredCharacters(
         page: _currentPage,
+        gender: _currentGender,
       );
 
       results.when(
@@ -71,6 +76,7 @@ class CharactersBloc extends Bloc<CharactersEvent, CharactersState> {
           emit(CharactersDataLoadedState(
             characters: [...currentState.characters, ...data.results],
             isLoadingMore: false,
+            currentGender: _currentGender,
           ));
         },
         err: (err) {
@@ -109,5 +115,34 @@ class CharactersBloc extends Bloc<CharactersEvent, CharactersState> {
     } catch (e) {
       emit(CharactersErrorState(error: e.toString()));
     }
+  }
+
+  Future<void> _onCharactersFilterByGenderEvent(
+    CharactersFilterByGenderEvent event,
+    Emitter<CharactersState> emit,
+  ) async {
+    emit(const CharactersLoadingState());
+    _currentPage = 1;
+    _currentGender = event.gender;
+
+    final results = await characterRepository.getFilteredCharacters(
+      page: _currentPage,
+      gender: _currentGender,
+    );
+
+    results.when(
+      ok: (data) {
+        if (data.results.isNotEmpty) {
+          emit(CharactersDataLoadedState(
+            characters: data.results,
+            isLoadingMore: false,
+            currentGender: _currentGender,
+          ));
+        } else {
+          emit(const CharactersEmptyDataState());
+        }
+      },
+      err: (err) => emit(CharactersErrorState(error: err)),
+    );
   }
 }

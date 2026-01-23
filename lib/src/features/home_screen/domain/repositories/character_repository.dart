@@ -7,4 +7,8 @@ abstract class CharacterRepository {
   Future<Result<ResponseCharactersModel, String>> getPaginatedCharacters({
     required int page,
   });
+  Future<Result<ResponseCharactersModel, String>> getFilteredCharacters({
+    required int page,
+    String? gender,
+  });
 }

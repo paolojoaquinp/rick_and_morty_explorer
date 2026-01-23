@@ -24,3 +24,12 @@ class LoadMoreCharactersEvent extends CharactersEvent {
   @override
   List<Object?> get props => [];
 }
+
+class CharactersFilterByGenderEvent extends CharactersEvent {
+  final String? gender;
+  
+  const CharactersFilterByGenderEvent({this.gender});
+  
+  @override
+  List<Object?> get props => [gender];
+}
