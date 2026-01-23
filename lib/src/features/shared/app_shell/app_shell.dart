@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rick_and_morty_explorer/src/features/home_screen/presentation/page/home_screen.dart';
-import 'package:rick_and_morty_explorer/src/features/search_screen/presentation/page/search_screen.dart';
+import 'package:rick_and_morty_explorer/src/features/search/presentation/page/search_screen.dart';
 import 'package:rick_and_morty_explorer/src/features/shared/app_shell/bloc/app_shell_bloc.dart';
 import 'package:rick_and_morty_explorer/src/core/design/atoms/custom_bottom_nav.dart';
 

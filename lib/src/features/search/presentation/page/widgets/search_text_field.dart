@@ -1,0 +1,93 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rick_and_morty_explorer/src/core/design/tokens/tokens.dart';
+import 'package:rick_and_morty_explorer/src/core/utils/debouncer.dart';
+import 'package:rick_and_morty_explorer/src/features/search/presentation/bloc/search_bloc.dart';
+
+class SearchTextField extends StatefulWidget {
+  const SearchTextField({super.key});
+
+  @override
+  State<SearchTextField> createState() => _SearchTextFieldState();
+}
+
+class _SearchTextFieldState extends State<SearchTextField> {
+  final TextEditingController _textController = TextEditingController();
+  final Debouncer _debouncer = Debouncer(milliseconds: 900);
+  bool _hasText = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _textController.addListener(_onTextChanged);
+  }
+
+  @override
+  void dispose() {
+    _textController.removeListener(_onTextChanged);
+    _textController.dispose();
+    super.dispose();
+  }
+
+  void _onTextChanged() {
+    setState(() {
+      _hasText = _textController.text.isNotEmpty;
+    });
+
+    // Usa debouncer para la búsqueda
+    if (_hasText) {
+      _debouncer.run(() {
+        _searchCharacters(_textController.text);
+      });
+    } else {
+      context.read<SearchBloc>().add(const ClearSearchEvent());
+    }
+  }
+
+  void _searchCharacters(String query) {
+    context.read<SearchBloc>().add(SearchCharactersEvent(query: query));
+  }
+
+  void _clearText() {
+    _textController.clear();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: BoxDecoration(
+        color: Palette.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: Palette.border,
+          width: 1,
+        ),
+      ),
+      child: TextField(
+        controller: _textController,
+        style: AppTextStyle.bodyLarge,
+        decoration: InputDecoration(
+          hintText: 'Search by name...',
+          hintStyle: AppTextStyle.bodyLarge.copyWith(
+            color: Palette.textTertiary,
+          ),
+          border: InputBorder.none,
+          icon: Icon(
+            Icons.search_rounded,
+            color: Palette.textSecondary,
+          ),
+          suffixIcon: _hasText
+              ? IconButton(
+                  onPressed: _clearText,
+                  icon: Icon(
+                    Icons.close_rounded,
+                    color: Palette.textSecondary,
+                  ),
+                )
+              : null,
+        ),
+      ),
+    );
+  }
+}
