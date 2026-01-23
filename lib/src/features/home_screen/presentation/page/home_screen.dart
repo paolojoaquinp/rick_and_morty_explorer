@@ -5,30 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rick_and_morty_explorer/src/core/context_extension.dart';
 import 'package:rick_and_morty_explorer/src/core/design/atoms/custom_shimmer.dart';
-import 'package:rick_and_morty_explorer/src/features/home_screen/data/datasources/api/character_repository_impl.dart';
+import 'package:rick_and_morty_explorer/src/features/detail_character/presentation/page/detail_character_screen.dart';
 import 'package:rick_and_morty_explorer/src/features/home_screen/presentation/bloc/characters_bloc.dart';
 import 'package:rick_and_morty_explorer/src/features/home_screen/presentation/page/widgets/card_character_widget.dart';
 import 'package:rick_and_morty_explorer/src/features/home_screen/presentation/page/widgets/custom_app_bar.dart';
-import '../../../../../models/profile_model.dart';
 
-/// Standalone HomeScreen with its own navigation bar.
-/// Use [HomeScreenContent] for embedding in a tab navigation.
+/// HomeScreen that expects CharactersBloc to be provided by parent (AppShell).
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) =>
-          CharactersBloc(characterRepository: CharacterRepositoryImpl())
-            ..add(const CharactersInitialEvent()),
-      child: const _Page(),
-    );
-  }
-}
-
-class _Page extends StatelessWidget {
-  const _Page();
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +22,6 @@ class _Page extends StatelessWidget {
   }
 }
 
-/// Shared home content widget used by both [HomeScreen] and [HomeScreenContent]
 class _Body extends StatelessWidget {
   const _Body();
 
@@ -151,21 +134,6 @@ class _Body extends StatelessWidget {
                           cardBuilder: (BuildContext context, int index) {
                             final character = characters[index];
 
-                            // Create a ProfileModel from CharacterModel for compatibility
-                            final profile = ProfileModel(
-                              id: character.id.toString(),
-                              name: character.name,
-                              age: 0, // Not available in API
-                              location: character.location.name,
-                              distance: '${character.id} km away',
-                              imageUrl: character.image,
-                              tags: [
-                                '#${character.species}',
-                                '#${character.status}',
-                                '#${character.gender}',
-                              ],
-                            );
-
                             return Padding(
                               padding: context.left(context.width * 0.08),
                               child: Align(
@@ -175,7 +143,16 @@ class _Body extends StatelessWidget {
                                       ? -math.pi / 30.0
                                       : math.pi / 30.0,
                                   child: CardCharacterWidget(
-                                    profile: profile,
+                                    character: character,
+                                    onTap: () {
+                                      Navigator.of(context).push(
+                                        MaterialPageRoute(
+                                          builder: (context) => DetailCharacterScreen(
+                                            character: character,
+                                          ),
+                                        ),
+                                      );
+                                    },
                                   ),
                                 ),
                               ),

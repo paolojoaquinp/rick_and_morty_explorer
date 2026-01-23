@@ -42,23 +42,6 @@ class CustomAppBar extends StatelessWidget {
                 ),
               ],
             ),
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: Palette.surface,
-                borderRadius: BorderRadius.circular(AppRadius.md),
-                border: Border.all(
-                  color: Palette.border,
-                  width: 1,
-                ),
-              ),
-              child: Icon(
-                Icons.settings,
-                color: Palette.textSecondary,
-                size: 22,
-              ),
-            ),
           ],
         ),
         const SizedBox(height: 16),

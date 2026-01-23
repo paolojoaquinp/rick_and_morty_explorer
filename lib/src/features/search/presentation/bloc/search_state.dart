@@ -1,43 +1,35 @@
 part of 'search_bloc.dart';
 
 sealed class SearchState extends Equatable {
-  const SearchState();
+  /// Current status filter (nullable for "All")
+  final String? status;
+  
+  /// Current gender filter (nullable for "All")
+  final String? gender;
+  
+  const SearchState({this.status, this.gender});
   
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [status, gender];
 }
 
 final class SearchInitial extends SearchState {
-  final String? status;
-  final String? gender;
-  
-  const SearchInitial({this.status, this.gender});
-  
-  @override
-  List<Object?> get props => [status, gender];
+  const SearchInitial({super.status, super.gender});
 }
 
 class SearchLoadingState extends SearchState {
-  final String? status;
-  final String? gender;
-  
-  const SearchLoadingState({this.status, this.gender});
-  
-  @override
-  List<Object?> get props => [status, gender];
+  const SearchLoadingState({super.status, super.gender});
 }
 
 class SearchLoadedState extends SearchState {
   final List<CharacterModel> characters;
   final String query;
-  final String? status;
-  final String? gender;
   
   const SearchLoadedState({
     required this.characters,
     required this.query,
-    this.status,
-    this.gender,
+    super.status,
+    super.gender,
   });
   
   @override
@@ -46,13 +38,11 @@ class SearchLoadedState extends SearchState {
 
 class SearchEmptyState extends SearchState {
   final String query;
-  final String? status;
-  final String? gender;
   
   const SearchEmptyState({
     required this.query,
-    this.status,
-    this.gender,
+    super.status,
+    super.gender,
   });
   
   @override
@@ -61,13 +51,11 @@ class SearchEmptyState extends SearchState {
 
 class SearchErrorState extends SearchState {
   final String error;
-  final String? status;
-  final String? gender;
   
   const SearchErrorState({
     required this.error,
-    this.status,
-    this.gender,
+    super.status,
+    super.gender,
   });
   
   @override
