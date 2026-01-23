@@ -65,7 +65,7 @@ lib/src/
 | Area | Assumption |
 |------|------------|
 | **API** | Rick and Morty API is available and responds in ~1-2s |
-| **Connectivity** | User has internet connection (no offline mode) |
+| **Connectivity** | User has internet connection (no offline mode but images are cached) |
 | **Pagination** | Backend handles pagination; client requests next page |
 
 ### Tradeoffs
