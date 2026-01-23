@@ -4,7 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:rick_and_morty_explorer/src/core/design/tokens/palette.dart';
 import 'package:rick_and_morty_explorer/src/features/shared/data/models/character_model.dart';
-import 'package:rick_and_morty_explorer/src/core/context_extension.dart';
+import 'package:rick_and_morty_explorer/src/core/extensions/context_extension.dart';
 
 class CardCharacterWidget extends StatelessWidget {
   final CharacterModel character;

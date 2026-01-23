@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:appinio_swiper/appinio_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rick_and_morty_explorer/src/core/context_extension.dart';
+import 'package:rick_and_morty_explorer/src/core/extensions/context_extension.dart';
 import 'package:rick_and_morty_explorer/src/core/design/atoms/custom_shimmer.dart';
 import 'package:rick_and_morty_explorer/src/features/detail_character/presentation/page/detail_character_screen.dart';
 import 'package:rick_and_morty_explorer/src/features/home_screen/presentation/bloc/characters_bloc.dart';

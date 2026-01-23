@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:rick_and_morty_explorer/src/core/breakpoints_extension.dart';
+import 'package:rick_and_morty_explorer/src/core/extensions/breakpoints_extension.dart';
 
 /// An extension class that provides utility methods for easily obtaining
 /// dimensions and EdgeInsets based on the BuildContext's MediaQuery.
