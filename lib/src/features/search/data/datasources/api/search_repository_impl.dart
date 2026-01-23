@@ -57,9 +57,33 @@ class SearchRepositoryImpl implements SearchRepository {
           results: const [],
         ));
       }
-      return Err(e.message ?? 'An error occurred while searching characters');
+      
+      // Differentiate error types
+      final errorMessage = _getErrorMessage(e);
+      return Err(errorMessage);
     } catch (e) {
       return Err('Unexpected error: $e');
+    }
+  }
+
+  String _getErrorMessage(DioException e) {
+    switch (e.type) {
+      case DioExceptionType.connectionTimeout:
+      case DioExceptionType.sendTimeout:
+      case DioExceptionType.receiveTimeout:
+        return 'Connection timeout. Please try again.';
+      case DioExceptionType.connectionError:
+        return 'No internet connection. Check your network.';
+      case DioExceptionType.badResponse:
+        final statusCode = e.response?.statusCode ?? 0;
+        if (statusCode >= 500) {
+          return 'Server error ($statusCode). Try again later.';
+        }
+        return 'Request failed ($statusCode).';
+      case DioExceptionType.cancel:
+        return 'Request cancelled.';
+      default:
+        return e.message ?? 'An error occurred.';
     }
   }
 }

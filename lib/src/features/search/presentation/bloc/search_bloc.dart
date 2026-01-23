@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
 import 'package:rick_and_morty_explorer/src/features/shared/data/models/character_model.dart';
 import 'package:rick_and_morty_explorer/src/features/search/domain/repositories/search_repository.dart';
@@ -14,7 +15,10 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
   String _currentQuery = '';
 
   SearchBloc({required this.searchRepository}) : super(const SearchInitial()) {
-    on<SearchCharactersEvent>(_onSearchCharacters);
+    on<SearchCharactersEvent>(
+      _onSearchCharacters,
+      transformer: restartable(),
+    );
     on<UpdateFiltersEvent>(_onUpdateFilters);
     on<ClearSearchEvent>(_onClearSearch);
   }
