@@ -1,13 +1,16 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 class CharacterAvatar extends StatelessWidget {
   final String imageUrl;
   final String status;
+  final String? heroTag;
 
   const CharacterAvatar({
     super.key,
     required this.imageUrl,
     required this.status,
+    this.heroTag,
   });
 
   @override
@@ -20,7 +23,7 @@ class CharacterAvatar extends StatelessWidget {
         color: _getAvatarBackgroundColor(status),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.black.withValues(alpha: 0.2),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -28,32 +31,30 @@ class CharacterAvatar extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.all(8),
-        child: ClipOval(
-          child: Image.network(
-            imageUrl,
-            fit: BoxFit.cover,
-            loadingBuilder: (context, child, loadingProgress) {
-              if (loadingProgress == null) return child;
-              return Center(
-                child: CircularProgressIndicator(
-                  value: loadingProgress.expectedTotalBytes != null
-                      ? loadingProgress.cumulativeBytesLoaded /
-                          loadingProgress.expectedTotalBytes!
-                      : null,
-                  color: Colors.white,
-                  strokeWidth: 2,
+        child: heroTag != null
+            ? Hero(
+                tag: heroTag!,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(
+                    90,
+                  ), // Circular for 180x180
+                  child: CachedNetworkImage(
+                    imageUrl: imageUrl,
+                    fit: BoxFit.cover,
+                    width: 164,
+                    height: 164,
+                  ),
                 ),
-              );
-            },
-            errorBuilder: (context, error, stackTrace) {
-              return const Icon(
-                Icons.person,
-                size: 80,
-                color: Colors.white,
-              );
-            },
-          ),
-        ),
+              )
+            : ClipRRect(
+                borderRadius: BorderRadius.circular(90), // Circular for 180x180
+                child: CachedNetworkImage(
+                  imageUrl: imageUrl,
+                  fit: BoxFit.cover,
+                  width: 164,
+                  height: 164,
+                ),
+              ),
       ),
     );
   }

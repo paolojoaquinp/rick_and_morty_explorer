@@ -61,6 +61,7 @@ class DetailCharacterScreen extends StatelessWidget {
                   CharacterAvatar(
                     imageUrl: character.image,
                     status: character.status,
+                    heroTag: 'character-${character.id}',
                   ),
                   const SizedBox(height: 16),
                   // Character Name
@@ -134,7 +135,7 @@ class DetailCharacterScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              _buildAboutText(),
+                              'Origin: ${character.origin.name}\nLocation: ${character.location.name}',
                               style: AppTextStyle.bodyLarge.copyWith(
                                 color: Palette.textPrimary,
                                 height: 1.5,
@@ -145,64 +146,21 @@ class DetailCharacterScreen extends StatelessWidget {
                       ),
                       const Spacer(),
                       // Bottom Action Buttons
-                      Row(
-                        children: [
-                          // Episodes Button
-                          Container(
-                            width: 56,
-                            height: 56,
-                            decoration: BoxDecoration(
-                              color: Palette.surface,
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(
-                                color: Palette.border,
-                                width: 1,
-                              ),
-                            ),
-                            child: Icon(
-                              Icons.movie_outlined,
-                              color: Palette.textSecondary,
+                      Container(
+                        height: 56,
+                        decoration: BoxDecoration(
+                          color: Palette.primary,
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Center(
+                          child: Text(
+                            '${character.episode.length} Episodes',
+                            style: AppTextStyle.labelLarge.copyWith(
+                              color: Palette.textOnPrimary,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
-                          const SizedBox(width: 12),
-                          // Location Button
-                          Container(
-                            width: 56,
-                            height: 56,
-                            decoration: BoxDecoration(
-                              color: Palette.surface,
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(
-                                color: Palette.border,
-                                width: 1,
-                              ),
-                            ),
-                            child: Icon(
-                              Icons.location_on_outlined,
-                              color: Palette.textSecondary,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          // Main Action Button
-                          Expanded(
-                            child: Container(
-                              height: 56,
-                              decoration: BoxDecoration(
-                                color: Palette.primary,
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  '${character.episode.length} Episodes',
-                                  style: AppTextStyle.labelLarge.copyWith(
-                                    color: Palette.textOnPrimary,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
                     ],
                   ),
@@ -224,28 +182,5 @@ class DetailCharacterScreen extends StatelessWidget {
       default:
         return const Color(0xFF9E9E9E);
     }
-  }
-
-  String _buildAboutText() {
-    final buffer = StringBuffer();
-    buffer.write('${character.name} is a ${character.gender.toLowerCase()} ${character.species.toLowerCase()}');
-    
-    if (character.type.isNotEmpty) {
-      buffer.write(' of type ${character.type}');
-    }
-    
-    buffer.write('. Currently ${character.status.toLowerCase()}');
-    
-    if (character.location.name.isNotEmpty && character.location.name != 'unknown') {
-      buffer.write(' and located at ${character.location.name}');
-    }
-    
-    if (character.origin.name.isNotEmpty && character.origin.name != 'unknown') {
-      buffer.write('. Originally from ${character.origin.name}');
-    }
-    
-    buffer.write('.');
-    
-    return buffer.toString();
   }
 }

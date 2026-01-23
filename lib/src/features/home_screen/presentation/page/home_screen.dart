@@ -133,27 +133,36 @@ class _Body extends StatelessWidget {
                           },
                           cardBuilder: (BuildContext context, int index) {
                             final character = characters[index];
+                            final rotationAngle = index.isEven
+                                ? -math.pi / 30.0
+                                : math.pi / 30.0;
 
                             return Padding(
                               padding: context.left(context.width * 0.08),
                               child: Align(
                                 alignment: Alignment.centerLeft,
-                                child: Transform.rotate(
-                                  angle: index.isEven
-                                      ? -math.pi / 30.0
-                                      : math.pi / 30.0,
-                                  child: CardCharacterWidget(
-                                    character: character,
-                                    onTap: () {
-                                      Navigator.of(context).push(
-                                        MaterialPageRoute(
-                                          builder: (context) => DetailCharacterScreen(
+                                child: CardCharacterWidget(
+                                  character: character,
+                                  rotationAngle: rotationAngle,
+                                  onTap: () {
+                                    Navigator.of(context).push(
+                                      PageRouteBuilder(
+                                        transitionDuration: const Duration(milliseconds: 600),
+                                        reverseTransitionDuration: const Duration(milliseconds: 600),
+                                        pageBuilder: (context, animation, secondaryAnimation) {
+                                          return DetailCharacterScreen(
                                             character: character,
-                                          ),
-                                        ),
-                                      );
-                                    },
-                                  ),
+                                          );
+                                        },
+                                        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                                          return FadeTransition(
+                                            opacity: animation,
+                                            child: child,
+                                          );
+                                        },
+                                      ),
+                                    );
+                                  },
                                 ),
                               ),
                             );

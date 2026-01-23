@@ -223,15 +223,28 @@ class _Body extends StatelessWidget {
         return ListTile(
           onTap: () {
             Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (context) => DetailCharacterScreen(
-                  character: character,
-                ),
+              PageRouteBuilder(
+                transitionDuration: const Duration(milliseconds: 900),
+                reverseTransitionDuration: const Duration(milliseconds: 900),
+                pageBuilder: (context, animation, secondaryAnimation) {
+                  return DetailCharacterScreen(
+                    character: character,
+                  );
+                },
+                transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                  return FadeTransition(
+                    opacity: animation,
+                    child: child,
+                  );
+                },
               ),
             );
           },
-          leading: CircleAvatar(
-            backgroundImage: NetworkImage(character.image),
+          leading: Hero(
+            tag: 'character-${character.id}',
+            child: CircleAvatar(
+              backgroundImage: NetworkImage(character.image),
+            ),
           ),
           title: Text(
             character.name,
