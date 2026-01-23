@@ -8,7 +8,7 @@ import 'package:rick_and_morty_explorer/src/core/design/atoms/custom_shimmer.dar
 import 'package:rick_and_morty_explorer/src/features/home_screen/data/datasources/api/character_repository_impl.dart';
 import 'package:rick_and_morty_explorer/src/features/home_screen/presentation/bloc/characters_bloc.dart';
 import 'package:rick_and_morty_explorer/src/features/home_screen/presentation/page/widgets/card_character_widget.dart';
-import 'package:rick_and_morty_explorer/src/features/home_screen/presentation/page/widgets/custom_app_bar/custom_app_bar.dart';
+import 'package:rick_and_morty_explorer/src/features/home_screen/presentation/page/widgets/custom_app_bar.dart';
 import '../../../../../models/profile_model.dart';
 
 /// Standalone HomeScreen with its own navigation bar.
