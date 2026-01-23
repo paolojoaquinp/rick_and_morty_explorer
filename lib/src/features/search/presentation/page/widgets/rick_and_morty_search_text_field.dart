@@ -13,7 +13,7 @@ class RickAndMortySearchTextField extends StatefulWidget {
 
 class _RickAndMortySearchTextFieldState extends State<RickAndMortySearchTextField> {
   final TextEditingController _textController = TextEditingController();
-  final Debouncer _debouncer = Debouncer(milliseconds: 900);
+  final Debouncer _debouncer = Debouncer(milliseconds: 1000);
   bool _hasText = false;
 
   @override
