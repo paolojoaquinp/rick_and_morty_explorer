@@ -58,37 +58,6 @@ lib/src/
 
 ---
 
-## 🚫 Request Cancellation Implementation
-
-Request cancellation is implemented using **two complementary strategies**:
-
-### 1. Debounce at UI Level
-```dart
-// lib/src/features/search/presentation/page/widgets/rick_and_morty_search_text_field.dart
-final Debouncer _debouncer = Debouncer(milliseconds: 1000);
-```
-Delays API calls by 1 second, preventing excessive requests while user types.
-
-### 2. Restartable Transformer at BLoC Level
-```dart
-// lib/src/features/search/presentation/bloc/search_bloc.dart
-on<SearchCharactersEvent>(
-  _onSearchCharacters,
-  transformer: restartable(),  // from bloc_concurrency
-);
-```
-**Effect:** When a new `SearchCharactersEvent` is dispatched, any in-flight request is automatically cancelled. Only the latest request completes.
-
-**Flow:**
-```
-User types "R" → [debounce 1s] → User types "Ri" → [debounce 1s] → User types "Rick"
-                                                                        ↓
-                                                            Only "Rick" triggers API call
-                                                            If user types again, previous call is cancelled
-```
-
----
-
 ## ⚖️ Assumptions & Tradeoffs
 
 ### Assumptions
@@ -98,37 +67,25 @@ User types "R" → [debounce 1s] → User types "Ri" → [debounce 1s] → User 
 | **API** | Rick and Morty API is available and responds in ~1-2s |
 | **Connectivity** | User has internet connection (no offline mode) |
 | **Pagination** | Backend handles pagination; client requests next page |
-| **Filters** | Status/gender values are fixed (alive/dead/unknown, male/female/genderless/unknown) |
 
 ### Tradeoffs
 
 | Decision | Benefit | Sacrifice |
 |----------|---------|-----------|
-| **No local persistence** | Always fresh data from API | No offline experience |
-| **Hero animation with flightShuttleBuilder** | Smooth card-to-avatar morphing | Slightly more complex animation code |
-| **BLoC per feature** | Clear separation of concerns | More boilerplate than single state |
-| **restartable() transformer** | Cancels stale requests automatically | Requires bloc_concurrency dependency |
-| **1s debounce** | Reduces API calls significantly | Slight delay before results appear |
+| **Debounce (1s) + restartable()** | Cancels stale requests, reduces API calls | Slight delay + extra dependency |
+| **No local persistence** | Always fresh data | No offline experience |
+| **Hero + flightShuttleBuilder** | Smooth card-to-avatar morphing | More animation code |
+| **BLoC per feature** | Clear separation of concerns | More boilerplate |
 
 ### Error Handling
 
-Differentiated error messages for better UX:
-- `Connection timeout. Please try again.`
-- `No internet connection. Check your network.`
-- `Server error (500). Try again later.`
+Differentiated messages: timeout, no connection, server error (500+).
 
 ---
 
 ## 📦 Key Dependencies
 
-| Package | Purpose |
-|---------|---------|
-| `flutter_bloc` | State management |
-| `bloc_concurrency` | Restartable transformer for request cancellation |
-| `dio` | HTTP client |
-| `oxidized` | Result type (Ok/Err) |
-| `cached_network_image` | Image caching |
-| `appinio_swiper` | Card swiper UI |
+`flutter_bloc` · `bloc_concurrency` · `dio` · `oxidized` · `cached_network_image` · `appinio_swiper`
 
 ---
 
