@@ -10,7 +10,7 @@ class AppShimmer extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool isDarkMode = Theme.of(context).brightness == Brightness.dark;
     return Shimmer.fromColors(
-      baseColor: isDarkMode ? Theme.of(context).colorScheme.background : Palette.white,
+      baseColor: isDarkMode ? Theme.of(context).colorScheme.background : Palette.white.withOpacity(0.5),
       highlightColor: !isDarkMode
           ? Theme.of(context).colorScheme.background.withOpacity(.1)
           : Palette.grey900,
