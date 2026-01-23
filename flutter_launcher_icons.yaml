@@ -1,0 +1,5 @@
+flutter_launcher_icons:
+  ios: true
+  android: false  # Already done manually
+  image_path: "assets/app-rick-and-morty-explorer-icons/ios/AppIcon~ios-marketing.png"
+  remove_alpha_ios: true
