@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rick_and_morty_explorer/src/core/design/tokens/tokens.dart';
 import 'package:rick_and_morty_explorer/src/features/search/data/datasources/api/search_repository_impl.dart';
 import 'package:rick_and_morty_explorer/src/features/search/presentation/bloc/search_bloc.dart';
+import 'package:rick_and_morty_explorer/src/features/search/presentation/page/widgets/rick_and_morty_dropdown.dart';
 import 'package:rick_and_morty_explorer/src/features/search/presentation/page/widgets/rick_and_morty_search_text_field.dart';
 
 /// Screen for character search functionality.
@@ -23,6 +24,10 @@ class SearchScreen extends StatelessWidget {
 class _Body extends StatelessWidget {
   const _Body();
 
+  // Filter options
+  static const List<String> _statusOptions = ['alive', 'dead', 'unknown'];
+  static const List<String> _genderOptions = ['female', 'male', 'genderless', 'unknown'];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,10 +46,70 @@ class _Body extends StatelessWidget {
               const SizedBox(height: 24),
               // Search Input
               const RickAndMortySearchTextField(),
+              const SizedBox(height: 16),
+              // Filter Dropdowns
+              BlocBuilder<SearchBloc, SearchState>(
+                buildWhen: (previous, current) {
+                  // Only rebuild when filters change
+                  final prevStatus = _getStatusFromState(previous);
+                  final currStatus = _getStatusFromState(current);
+                  final prevGender = _getGenderFromState(previous);
+                  final currGender = _getGenderFromState(current);
+                  return prevStatus != currStatus || prevGender != currGender;
+                },
+                builder: (context, state) {
+                  final currentStatus = _getStatusFromState(state);
+                  final currentGender = _getGenderFromState(state);
+                  
+                  return Row(
+                    children: [
+                      // Status Dropdown
+                      Expanded(
+                        child: RickAndMortyDropdown(
+                          value: currentStatus,
+                          hint: 'Status',
+                          items: _statusOptions,
+                          onChanged: (value) {
+                            context.read<SearchBloc>().add(
+                              UpdateFiltersEvent(
+                                status: value,
+                                gender: currentGender,
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      // Gender Dropdown
+                      Expanded(
+                        child: RickAndMortyDropdown(
+                          value: currentGender,
+                          hint: 'Gender',
+                          items: _genderOptions,
+                          onChanged: (value) {
+                            context.read<SearchBloc>().add(
+                              UpdateFiltersEvent(
+                                status: currentStatus,
+                                gender: value,
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
               const SizedBox(height: 24),
               // Results
               Expanded(
                 child: BlocBuilder<SearchBloc, SearchState>(
+                  buildWhen: (previous, current) {
+                    // Rebuild for all state changes except filter-only changes
+                    return previous.runtimeType != current.runtimeType ||
+                        (previous is SearchLoadedState && current is SearchLoadedState &&
+                            previous.characters != current.characters);
+                  },
                   builder: (context, state) {
                     if (state is SearchInitial) {
                       return _buildEmptyState();
@@ -78,6 +143,24 @@ class _Body extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  String? _getStatusFromState(SearchState state) {
+    if (state is SearchInitial) return state.status;
+    if (state is SearchLoadingState) return state.status;
+    if (state is SearchLoadedState) return state.status;
+    if (state is SearchEmptyState) return state.status;
+    if (state is SearchErrorState) return state.status;
+    return null;
+  }
+
+  String? _getGenderFromState(SearchState state) {
+    if (state is SearchInitial) return state.gender;
+    if (state is SearchLoadingState) return state.gender;
+    if (state is SearchLoadedState) return state.gender;
+    if (state is SearchEmptyState) return state.gender;
+    if (state is SearchErrorState) return state.gender;
+    return null;
   }
 
   Widget _buildEmptyState() {
