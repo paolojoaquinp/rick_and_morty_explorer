@@ -16,159 +16,158 @@ class DetailCharacterScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: _getBackgroundColor(character.status),
-      body: SafeArea(
-        child: Column(
-          children: [
-            // Top Section with back button and species
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                children: [
-                  const SizedBox(height: 16),
-                  // Back button and species
-                  Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () => Navigator.of(context).pop(),
-                        child: Container(
-                          width: 40,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.3),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: const Icon(
-                            Icons.arrow_back_ios_new_rounded,
-                            color: Colors.white,
-                            size: 18,
-                          ),
+      body: Column(
+        children: [
+          // Top Section with back button and species
+          Padding(
+            padding: EdgeInsets.only(left: 20, right: 20, top: MediaQuery.paddingOf(context).top),
+            child: Column(
+              children: [
+                const SizedBox(height: 16),
+                // Back button and species
+                Row(
+                  children: [
+                    GestureDetector(
+                      onTap: () => Navigator.of(context).pop(),
+                      child: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.3),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: const Icon(
+                          Icons.arrow_back_ios_new_rounded,
+                          color: Colors.white,
+                          size: 18,
                         ),
                       ),
-                      Expanded(
-                        child: Text(
-                          character.species,
-                          textAlign: TextAlign.center,
-                          style: AppTextStyle.bodyLarge.copyWith(
-                            color: Colors.white.withOpacity(0.8),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 40), // Balance the back button
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-                  // Character Avatar
-                  CharacterAvatar(
-                    imageUrl: character.image,
-                    status: character.status,
-                    heroTag: 'character-${character.id}',
-                  ),
-                  const SizedBox(height: 16),
-                  // Character Name
-                  Text(
-                    character.name,
-                    style: AppTextStyle.headlineLarge.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
                     ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 24),
-                ],
-              ),
-            ),
-            // Bottom Section with details
-            Expanded(
-              child: Container(
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: Palette.background,
-                  borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(32),
-                    topRight: Radius.circular(32),
-                  ),
+                    Expanded(
+                      child: Text(
+                        character.species,
+                        textAlign: TextAlign.center,
+                        style: AppTextStyle.bodyLarge.copyWith(
+                          color: Colors.white.withOpacity(0.8),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 40), // Balance the back button
+                  ],
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Info Cards Row
-                      Row(
+                const SizedBox(height: 24),
+                // Character Avatar
+                CharacterAvatar(
+                  imageUrl: character.image,
+                  status: character.status,
+                  heroTag: 'character-${character.id}',
+                ),
+                const SizedBox(height: 16),
+                // Character Name
+                Text(
+                  character.name,
+                  style: AppTextStyle.headlineLarge.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 24),
+              ],
+            ),
+          ),
+          // Bottom Section with details
+          Expanded(
+            child: Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: Palette.background,
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(32),
+                  topRight: Radius.circular(32),
+                ),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Info Cards Row
+                    Row(
+                      children: [
+                        Expanded(
+                          child: CharacterInfoCard(
+                            label: 'Status',
+                            value: character.status,
+                          ),
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: CharacterInfoCard(
+                            label: 'Gender',
+                            value: character.gender,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 24),
+                    // About Section
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: Palette.surface,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: Palette.border,
+                          width: 1,
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(
-                            child: CharacterInfoCard(
-                              label: 'Status',
-                              value: character.status,
+                          Text(
+                            'About',
+                            style: AppTextStyle.bodySmall.copyWith(
+                              color: Palette.textTertiary,
                             ),
                           ),
-                          const SizedBox(width: 16),
-                          Expanded(
-                            child: CharacterInfoCard(
-                              label: 'Gender',
-                              value: character.gender,
+                          const SizedBox(height: 8),
+                          Text(
+                            'Origin: ${character.origin.name}\nLocation: ${character.location.name}',
+                            style: AppTextStyle.bodyLarge.copyWith(
+                              color: Palette.textPrimary,
+                              height: 1.5,
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 24),
-                      // About Section
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(20),
-                        decoration: BoxDecoration(
-                          color: Palette.surface,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(
-                            color: Palette.border,
-                            width: 1,
-                          ),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'About',
-                              style: AppTextStyle.bodySmall.copyWith(
-                                color: Palette.textTertiary,
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              'Origin: ${character.origin.name}\nLocation: ${character.location.name}',
-                              style: AppTextStyle.bodyLarge.copyWith(
-                                color: Palette.textPrimary,
-                                height: 1.5,
-                              ),
-                            ),
-                          ],
-                        ),
+                    ),
+                    const Spacer(),
+                    // Bottom Action Buttons
+                    Container(
+                      height: 56,
+                      decoration: BoxDecoration(
+                        color: Palette.primary,
+                        borderRadius: BorderRadius.circular(16),
                       ),
-                      const Spacer(),
-                      // Bottom Action Buttons
-                      Container(
-                        height: 56,
-                        decoration: BoxDecoration(
-                          color: Palette.primary,
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Center(
-                          child: Text(
-                            '${character.episode.length} Episodes',
-                            style: AppTextStyle.labelLarge.copyWith(
-                              color: Palette.textOnPrimary,
-                              fontWeight: FontWeight.w600,
-                            ),
+                      child: Center(
+                        child: Text(
+                          '${character.episode.length} Episodes',
+                          style: AppTextStyle.labelLarge.copyWith(
+                            color: Palette.textOnPrimary,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                    SizedBox(height: MediaQuery.paddingOf(context).bottom + 16),
+                  ],
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

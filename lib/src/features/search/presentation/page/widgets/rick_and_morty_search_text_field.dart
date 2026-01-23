@@ -15,6 +15,7 @@ class _RickAndMortySearchTextFieldState extends State<RickAndMortySearchTextFiel
   final TextEditingController _textController = TextEditingController();
   final Debouncer _debouncer = Debouncer(milliseconds: 1000);
   bool _hasText = false;
+  String _lastSearchedQuery = '';
 
   @override
   void initState() {
@@ -40,12 +41,23 @@ class _RickAndMortySearchTextFieldState extends State<RickAndMortySearchTextFiel
         _searchCharacters(_textController.text);
       });
     } else {
+      _lastSearchedQuery = '';
       context.read<SearchBloc>().add(const ClearSearchEvent());
     }
   }
 
   void _searchCharacters(String query) {
+    if (query == _lastSearchedQuery) return; // Skip if already searched
+    _lastSearchedQuery = query;
     context.read<SearchBloc>().add(SearchCharactersEvent(query: query));
+  }
+
+  void _onSubmitted(String value) {
+    _debouncer.cancel(); // Cancel pending debouncer
+    if (value.isNotEmpty && value != _lastSearchedQuery) {
+      _searchCharacters(value); // Execute immediately if not yet searched
+    }
+    FocusScope.of(context).unfocus(); // Dismiss keyboard
   }
 
   void _clearText() {
@@ -66,6 +78,8 @@ class _RickAndMortySearchTextFieldState extends State<RickAndMortySearchTextFiel
       ),
       child: TextField(
         controller: _textController,
+        textInputAction: TextInputAction.search,
+        onSubmitted: _onSubmitted,
         style: AppTextStyle.bodyLarge.copyWith(
           height: 1,
         ),
