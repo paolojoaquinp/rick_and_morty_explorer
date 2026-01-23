@@ -24,13 +24,24 @@ class CustomAppBar extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              'Explore',
-              style: AppTextStyle.headlineLarge.copyWith(
-                color: Palette.textPrimary,
-              ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Rick And Morty Explorer',
+                  style: AppTextStyle.headlineLarge.copyWith(
+                    color: Palette.textPrimary,
+                    fontSize: 24,
+                  ),
+                ),
+                Text(
+                  'Explore and find your favorite character',
+                  style: AppTextStyle.bodySmall.copyWith(
+                    color: Palette.textPrimary,
+                  ),
+                ),
+              ],
             ),
-            // Filter button
             Container(
               width: 44,
               height: 44,
@@ -43,7 +54,7 @@ class CustomAppBar extends StatelessWidget {
                 ),
               ),
               child: Icon(
-                Icons.tune_rounded,
+                Icons.settings,
                 color: Palette.textSecondary,
                 size: 22,
               ),

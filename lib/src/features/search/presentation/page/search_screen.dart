@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rick_and_morty_explorer/src/core/design/tokens/tokens.dart';
 import 'package:rick_and_morty_explorer/src/features/search/data/datasources/api/search_repository_impl.dart';
 import 'package:rick_and_morty_explorer/src/features/search/presentation/bloc/search_bloc.dart';
-import 'package:rick_and_morty_explorer/src/features/search/presentation/page/widgets/search_text_field.dart';
+import 'package:rick_and_morty_explorer/src/features/search/presentation/page/widgets/rick_and_morty_search_text_field.dart';
 
 /// Screen for character search functionality.
 class SearchScreen extends StatelessWidget {
@@ -40,7 +40,7 @@ class _Body extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               // Search Input
-              const SearchTextField(),
+              const RickAndMortySearchTextField(),
               const SizedBox(height: 24),
               // Results
               Expanded(

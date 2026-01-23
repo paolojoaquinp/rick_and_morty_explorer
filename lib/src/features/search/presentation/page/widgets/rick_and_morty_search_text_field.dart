@@ -4,14 +4,14 @@ import 'package:rick_and_morty_explorer/src/core/design/tokens/tokens.dart';
 import 'package:rick_and_morty_explorer/src/core/utils/debouncer.dart';
 import 'package:rick_and_morty_explorer/src/features/search/presentation/bloc/search_bloc.dart';
 
-class SearchTextField extends StatefulWidget {
-  const SearchTextField({super.key});
+class RickAndMortySearchTextField extends StatefulWidget {
+  const RickAndMortySearchTextField({super.key});
 
   @override
-  State<SearchTextField> createState() => _SearchTextFieldState();
+  State<RickAndMortySearchTextField> createState() => _RickAndMortySearchTextFieldState();
 }
 
-class _SearchTextFieldState extends State<SearchTextField> {
+class _RickAndMortySearchTextFieldState extends State<RickAndMortySearchTextField> {
   final TextEditingController _textController = TextEditingController();
   final Debouncer _debouncer = Debouncer(milliseconds: 900);
   bool _hasText = false;
@@ -66,7 +66,9 @@ class _SearchTextFieldState extends State<SearchTextField> {
       ),
       child: TextField(
         controller: _textController,
-        style: AppTextStyle.bodyLarge,
+        style: AppTextStyle.bodyLarge.copyWith(
+          height: 1,
+        ),
         decoration: InputDecoration(
           hintText: 'Search by name...',
           hintStyle: AppTextStyle.bodyLarge.copyWith(
@@ -77,12 +79,19 @@ class _SearchTextFieldState extends State<SearchTextField> {
             Icons.search_rounded,
             color: Palette.textSecondary,
           ),
+          suffixIconConstraints: BoxConstraints(),
           suffixIcon: _hasText
               ? IconButton(
+                constraints: BoxConstraints(),
                   onPressed: _clearText,
+                  // iconSize: 24,
                   icon: Icon(
                     Icons.close_rounded,
                     color: Palette.textSecondary,
+                  ),
+                  style: IconButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
                   ),
                 )
               : null,
