@@ -68,7 +68,7 @@ class AppShell extends StatelessWidget {
                               .read<AppShellBloc>()
                               .add(AppShellPageChangedEvent(index)),
                         ),
-                        const SizedBox(height: 18,),
+                        const SizedBox(height: 24,),
                       ],
                     ),
                   ),

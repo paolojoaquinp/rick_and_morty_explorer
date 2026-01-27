@@ -18,66 +18,61 @@ class CustomBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Positioned(
-      bottom: 24,
-      left: 0,
-      right: 0,
-      child: Row(
-        mainAxisSize: MainAxisSize.max,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          _buildBackground(
-            child: Container(
-              height: 62,
-              width: 200, // Adjusted for 2 tabs
-              alignment: Alignment.center,
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  return Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      // Animated Indicator
-                      AnimatedAlign(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeInOutCubic,
-                        alignment: _getAlignment(currentIndex),
-                        child: Container(
-                          width: constraints.maxWidth / 2,
-                          height: 54,
-                          decoration: BoxDecoration(
-                            color: Palette.primary.withValues(alpha: 0.3),
-                            borderRadius: BorderRadius.circular(70),
-                          ),
+    return Row(
+      mainAxisSize: MainAxisSize.max,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        _buildBackground(
+          child: Container(
+            height: 62,
+            width: 200, // Adjusted for 2 tabs
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    // Animated Indicator
+                    AnimatedAlign(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeInOutCubic,
+                      alignment: _getAlignment(currentIndex),
+                      child: Container(
+                        width: constraints.maxWidth / 2,
+                        height: 54,
+                        decoration: BoxDecoration(
+                          color: Palette.primary.withValues(alpha: 0.3),
+                          borderRadius: BorderRadius.circular(70),
                         ),
                       ),
-                      // Buttons
-                      Row(
-                        mainAxisSize: MainAxisSize.max,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          _buildNavButton(
-                            constraints,
-                            Icons.home_rounded,
-                            'Home',
-                            0,
-                          ),
-                          _buildNavButton(
-                            constraints,
-                            Icons.search_rounded,
-                            'Search',
-                            1,
-                          ),
-                        ],
-                      ),
-                    ],
-                  );
-                },
-              ),
+                    ),
+                    // Buttons
+                    Row(
+                      mainAxisSize: MainAxisSize.max,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        _buildNavButton(
+                          constraints,
+                          Icons.home_rounded,
+                          'Home',
+                          0,
+                        ),
+                        _buildNavButton(
+                          constraints,
+                          Icons.search_rounded,
+                          'Search',
+                          1,
+                        ),
+                      ],
+                    ),
+                  ],
+                );
+              },
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
